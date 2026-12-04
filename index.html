@@ -9,271 +9,142 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f5fb;
-  color:#20243a;
-}
-header{
-  background:linear-gradient(120deg,#172554,#6d28d9);
-  color:white;
-  padding:22px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fb;color:#20243a}
+header{background:linear-gradient(120deg,#172554,#6d28d9);color:white;padding:22px}
 header h2{margin:0}
 .container{max-width:1050px;margin:22px auto;padding:15px}
-.card{
-  background:white;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:16px;
-  box-shadow:0 3px 14px #0000000d;
-}
-input,button,select{
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border:1px solid #ddd;
-  border-radius:8px;
-  font-size:15px;
-}
-button{
-  background:#5b35d5;
-  color:white;
-  border:0;
-  cursor:pointer;
-  font-weight:bold;
-}
-button:hover{opacity:.9}
-nav{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-bottom:15px;
-}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #0000000d}
+input,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{background:#5b35d5;color:white;border:0;cursor:pointer;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
 nav button{background:#e9e5ff;color:#4526a8}
 .hidden{display:none}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:12px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .small{color:#68708a;font-size:13px}
-.vip{
-  border:1px solid #e5e7eb;
-  border-radius:10px;
-  padding:14px;
-  margin-bottom:8px;
-}
+.vip{border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin-bottom:8px}
 #message{padding:10px;color:#b42318}
 </style>
 </head>
 
 <body>
-
 <header>
-  <h2>Enjoyable Life</h2>
-  <p>Learn • Connect • Grow</p>
+<h2>Enjoyable Life</h2>
+<p>Learn • Connect • Grow</p>
 </header>
 
 <div class="container">
 
-<!-- LOGIN AND REGISTER -->
 <section id="auth" class="card">
-  <h2>Welcome to Enjoyable Life</h2>
-  <p class="small">Login or create your account.</p>
-
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
-
-  <button onclick="register()">Register</button>
-  <button onclick="login()">Login</button>
-
-  <p id="message"></p>
+<h2>Welcome to Enjoyable Life</h2>
+<p class="small">Login or create your account.</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<p id="message"></p>
 </section>
 
-<!-- MAIN APPLICATION -->
 <section id="app" class="hidden">
-
 <nav>
-  <button onclick="showPage('dashboard')">Dashboard</button>
-  <button onclick="showPage('tasks')">Tasks & Rewards</button>
-  <button onclick="showPage('profile')">My Profile</button>
-  <button onclick="showPage('vip')">VIP Levels</button>
-  <button onclick="showPage('payments')">Payment Methods</button>
-  <button onclick="showPage('commission')">Commission</button>
-  <button onclick="showPage('admin')">Admin</button>
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('tasks')">Tasks & Rewards</button>
+<button onclick="showPage('profile')">My Profile</button>
+<button onclick="showPage('vip')">VIP Levels</button>
+<button onclick="showPage('payments')">Payment Methods</button>
+<button onclick="showPage('commission')">Commission</button>
+<button onclick="showPage('admin')">Admin</button>
 </nav>
 
-<!-- DASHBOARD -->
 <div id="dashboard" class="page card">
-  <h2>Dashboard</h2>
-  <p>Welcome to Enjoyable Life.</p>
-
-  <div class="grid">
-    <div class="vip">
-      <h3>My Balance</h3>
-      <p>ETB 0.00</p>
-    </div>
-
-    <div class="vip">
-      <h3>My VIP</h3>
-      <p>Free</p>
-    </div>
-
-    <div class="vip">
-      <h3>My Tasks</h3>
-      <p>0 completed</p>
-    </div>
-  </div>
+<h2>Dashboard</h2>
+<p>Welcome to Enjoyable Life.</p>
+<div class="grid">
+<div class="vip"><h3>My Balance</h3><p>ETB 0.00</p></div>
+<div class="vip"><h3>My VIP</h3><p>Free</p></div>
+<div class="vip"><h3>My Tasks</h3><p>0 completed</p></div>
+</div>
 </div>
 
-<!-- TASKS -->
 <div id="tasks" class="page card hidden">
-  <h2>Tasks & Rewards</h2>
-  <p>Available tasks and verified rewards will appear here.</p>
-  <p class="small">
-    Task completion and reward approval require backend setup.
-  </p>
+<h2>Tasks & Rewards</h2>
+<p>Available tasks and verified rewards will appear here.</p>
+<p class="small">Task completion and reward approval require backend setup.</p>
 </div>
 
-<!-- PROFILE -->
 <div id="profile" class="page card hidden">
-  <h2>My Profile</h2>
-  <p id="profileEmail">Loading account...</p>
-  <button onclick="logout()">Logout</button>
+<h2>My Profile</h2>
+<p id="profileEmail">Loading account...</p>
+<button onclick="logout()">Logout</button>
 </div>
 
-<!-- VIP LEVELS -->
 <div id="vip" class="page card hidden">
-  <h2>VIP Levels</h2>
-
-  <div class="grid">
-    <div class="vip">
-      <h3>Free</h3>
-      <p>Basic membership</p>
-    </div>
-
-    <div class="vip">
-      <h3>Bronze</h3>
-      <p>Membership level</p>
-    </div>
-
-    <div class="vip">
-      <h3>Silver</h3>
-      <p>Membership level</p>
-    </div>
-
-    <div class="vip">
-      <h3>Gold</h3>
-      <p>Membership level</p>
-    </div>
-
-    <div class="vip">
-      <h3>Diamond</h3>
-      <p>Membership level</p>
-    </div>
-  </div>
-
-  <p class="small">
-    VIP upgrades are not active until payment verification is configured.
-  </p>
+<h2>VIP Levels</h2>
+<div class="grid">
+<div class="vip"><h3>Free</h3><p>Basic membership</p></div>
+<div class="vip"><h3>Bronze</h3><p>Membership level</p></div>
+<div class="vip"><h3>Silver</h3><p>Membership level</p></div>
+<div class="vip"><h3>Gold</h3><p>Membership level</p></div>
+<div class="vip"><h3>Diamond</h3><p>Membership level</p></div>
+</div>
+<p class="small">VIP upgrades require verified payment setup.</p>
 </div>
 
-<!-- PAYMENT METHODS -->
 <div id="payments" class="page card hidden">
-  <h2>Payment Methods</h2>
-
-  <div class="vip">Telebirr</div>
-  <div class="vip">CBE Birr</div>
-  <div class="vip">Bank Transfer</div>
-
-  <p class="small">
-    Payment submission and verification are not active yet.
-  </p>
+<h2>Payment Methods</h2>
+<div class="vip">Telebirr</div>
+<div class="vip">CBE Birr</div>
+<div class="vip">Bank Transfer</div>
+<p class="small">Payment submission and verification are not active yet.</p>
 </div>
 
-<!-- COMMISSION -->
 <div id="commission" class="page card hidden">
-  <h2>Commission System</h2>
-  <p>Commission balance: ETB 0.00</p>
-  <p>Commission history will appear here.</p>
-
-  <p class="small">
-    Commissions must be based on verified eligible tasks or genuine sales.
-  </p>
+<h2>Commission System</h2>
+<p>Commission balance: ETB 0.00</p>
+<p>Commission history will appear here.</p>
+<p class="small">Commissions must be based on verified eligible tasks or genuine sales.</p>
 </div>
 
-<!-- ADMIN -->
 <div id="admin" class="page card hidden">
-  <h2>Admin Section</h2>
-  <p>Admin tools are not enabled.</p>
-
-  <p class="small">
-    Administrator access must be verified securely on the server.
-  </p>
+<h2>Admin Section</h2>
+<p>Admin tools are not enabled.</p>
+<p class="small">Administrator access requires secure server-side verification.</p>
 </div>
-
 </section>
 </div>
 
 <script>
-// SUPABASE CONFIGURATION
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://cyypcijgtddyrqrnhyqb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PsJg1aP-UDtqrgkJt3i1Vw_VuA78amZ";
 
-let supabaseClient = null;
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-if (
-  SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_") &&
-  !SUPABASE_KEY.includes("YOUR_")
-) {
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-}
-
-// MESSAGE
 function showMessage(message) {
   document.getElementById("message").textContent = message;
 }
 
-// REGISTER
 async function register() {
-  if (!supabaseClient) {
-    showMessage("Please configure your Supabase URL and publishable key.");
-    return;
-  }
-
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  if (!email || !password) {
-    showMessage("Enter your email and password.");
+  if (!email || password.length < 6) {
+    showMessage("Enter a valid email and a password of at least 6 characters.");
     return;
   }
 
   const { error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
+    email,
+    password
   });
 
-  showMessage(
-    error
-      ? error.message
-      : "Registration submitted. Check your email if confirmation is required."
-  );
+  showMessage(error ? error.message :
+    "Registration submitted. Check your email if confirmation is required.");
 }
 
-// LOGIN
 async function login() {
-  if (!supabaseClient) {
-    showMessage("Please configure your Supabase URL and publishable key.");
-    return;
-  }
-
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -282,11 +153,10 @@ async function login() {
     return;
   }
 
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
 
   if (error) {
     showMessage(error.message);
@@ -296,42 +166,28 @@ async function login() {
   showApp(data.user);
 }
 
-// SHOW APPLICATION
 function showApp(user) {
   document.getElementById("auth").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
-
-  document.getElementById("profileEmail").textContent =
-    user.email || "Account";
-
+  document.getElementById("profileEmail").textContent = user.email || "Account";
   showPage("dashboard");
 }
 
-// PAGE NAVIGATION
 function showPage(page) {
   document.querySelectorAll(".page").forEach(section => {
     section.classList.add("hidden");
   });
-
   document.getElementById(page).classList.remove("hidden");
 }
 
-// LOGOUT
 async function logout() {
-  if (supabaseClient) {
-    await supabaseClient.auth.signOut();
-  }
-
+  await supabaseClient.auth.signOut();
   document.getElementById("app").classList.add("hidden");
   document.getElementById("auth").classList.remove("hidden");
 }
 
-// CHECK LOGIN SESSION
 async function checkSession() {
-  if (!supabaseClient) return;
-
   const { data, error } = await supabaseClient.auth.getSession();
-
   if (!error && data.session) {
     showApp(data.session.user);
   }
@@ -339,7 +195,6 @@ async function checkSession() {
 
 checkSession();
 </script>
-
 </body>
-    </html>
-    
+  </html>
+  
